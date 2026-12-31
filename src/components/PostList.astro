@@ -1,0 +1,12 @@
+---
+import { formatDate } from '../data/posts';
+const { posts } = Astro.props;
+---
+<ul class="rows posts">
+  {posts.map((post) => (
+    <li>
+      <a href={post.url}>{post.title}</a>
+      <span><time datetime={post.date.toISOString().slice(0, 10)}>{formatDate(post.date)}</time>{post.source && ` on ${post.source}`}</span>
+    </li>
+  ))}
+</ul>

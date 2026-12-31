@@ -1,0 +1,83 @@
+---
+import Dev from '../../layouts/Dev.astro';
+import ChatDemo from '../../components/ChatDemo.astro';
+import DelayDemo from '../../components/DelayDemo.astro';
+import OverlayDemo from '../../components/OverlayDemo.astro';
+import PostList from '../../components/PostList.astro';
+import { local, savedStats, projects, profiles, github } from '../../data/site';
+import { spawnTracker } from '../../data/thunderstore';
+import { allPosts } from '../../data/posts';
+const posts = (await allPosts()).slice(0, 3);
+const n = (value: number) => value.toLocaleString('en-US');
+---
+<Dev title="Antiparty's projects" description="FinalsRS, AntiSnipe and other tools Antiparty builds for streamers.">
+  <section class="band intro">
+    <h1>I build tools for streamers.</h1>
+    <p>Mainly a ranked stats bot for THE FINALS and a stream delay that stops snipers, plus a MegaBonk mod and a few smaller things.</p>
+  </section>
+
+  <section class="band feature">
+    <div data-source="finalsrs">
+      <h2><a href="https://finalsrs.com">FinalsRS</a></h2>
+      <p>A Twitch bot that answers with your rank, session and peak in THE FINALS, so you don't have to update commands by hand.</p>
+      <dl>
+        <div><dt>streamers</dt><dd data-stat="streamers">{n(savedStats.streamers)}</dd></div>
+        <div><dt>commands answered</dt><dd data-stat="commands">{n(savedStats.commands)}</dd></div>
+      </dl>
+      <p class="asof">As of {savedStats.date}</p>
+      <p class="more"><a href="https://finalsrs.com">Visit site</a><a href="https://github.com/AntiParty/patches-twitch">View code</a></p>
+    </div>
+    <ChatDemo />
+  </section>
+
+  <section class="band feature">
+    <div data-source="antisnipe">
+      <h2><a href="https://antisnipe.com">AntiSnipe</a></h2>
+      <p>Delays your OBS stream so snipers can't use it to find you. Change the delay while you're live, up to five minutes. Free and open source.</p>
+      <dl>
+        <div><dt>installer downloads</dt><dd data-stat="downloads">{n(savedStats.downloads)}</dd></div>
+      </dl>
+      <p class="asof">As of {savedStats.date}</p>
+      <p class="more"><a href="https://antisnipe.com">Visit site</a><a href="https://github.com/AntiSnipe/AntiSnipe">View code</a></p>
+    </div>
+    <DelayDemo />
+  </section>
+
+  <section class="band feature">
+    <div>
+      <h2><a href="https://thunderstore.io/c/megabonk/p/Antiparty/SpawnTracker/">SpawnTracker</a></h2>
+      <p>A MegaBonk mod that keeps count of the chests, shrines, Moai and ShadyGuys on your stage, in the game's own style.</p>
+      <dl>
+        <div><dt>Thunderstore downloads</dt><dd>{n(spawnTracker.downloads)}</dd></div>
+      </dl>
+      <p class="asof">As of {spawnTracker.date}</p>
+      <p class="more"><a href="https://thunderstore.io/c/megabonk/p/Antiparty/SpawnTracker/">Get the mod</a><a href="https://github.com/AntiParty/SpawnTracker">View code</a></p>
+    </div>
+    <OverlayDemo />
+  </section>
+
+  <section class="band split">
+    <h2>Also made</h2>
+    <ul class="rows">
+      {projects.map((p) => <li><a href={p.url}>{p.name}</a><span>{p.text}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="band split">
+    <h2>Writing</h2>
+    <div>
+      <PostList posts={posts} />
+      <p class="all"><a href={local('/dev/blog/')}>See all posts</a></p>
+    </div>
+  </section>
+
+  <section class="band split">
+    <h2>Elsewhere</h2>
+    <ul class="rows">
+      <li><a href={github}>GitHub</a><span>AntiParty</span></li>
+      {profiles.map((l) => <li><a href={l.url}>{l.label}</a><span>{l.detail}</span></li>)}
+    </ul>
+  </section>
+  <script src="../../scripts/usage.ts"></script>
+  <script src="../../scripts/demos.ts"></script>
+</Dev>

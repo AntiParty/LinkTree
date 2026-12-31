@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { local, name, tagline, profiles, buttons } from '../data/site';
+---
+<Base title={name} description={`${tagline}. Find ${name} on TikTok, YouTube, Twitch, X and Discord.`}>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="card">
+    <img class="avatar" src={local('/avatar.png')} width="96" height="96" alt="" />
+    <h1>@{name}</h1>
+    <p>{tagline}</p>
+    <ul class="profiles">
+      {profiles.map((p) => <li><a href={p.url} aria-label={p.label}><Icon name={p.icon} /></a></li>)}
+    </ul>
+    <ul class="buttons">
+      {buttons.map((b) => (
+        <li>
+          <a class="button" href={b.url}>
+            {b.icon && <Icon name={b.icon} />}
+            <span class="text">{b.label}{b.note && <span class="note">{b.note}</span>}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="button dev" href={local('/dev/')}>
+      <span class="text">Things I've built<span class="note">FinalsRS, AntiSnipe and more</span></span>
+    </a>
+  </main>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Dev from '../../../layouts/Dev.astro';
+import PostList from '../../../components/PostList.astro';
+import { allPosts } from '../../../data/posts';
+---
+<Dev title="Antiparty's blog" description="Posts by Antiparty about streaming tools and how they get built.">
+  <section class="band split">
+  <h1>Blog</h1>
+  <PostList posts={await allPosts()} />
+  </section>
+</Dev>

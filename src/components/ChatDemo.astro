@@ -1,0 +1,20 @@
+---
+// Example replies in the bot's real format. The rank itself is made up.
+const replies = {
+  '!rank': 'Ruby • #327 • 52,840 RS',
+  '!record': '+1,240 RS this stream (51,600 → 52,840)',
+  '!peak': 'Peak rank #184 • 54,120 RS',
+};
+const commands = Object.entries(replies);
+---
+<div class="demo" data-demo="chat">
+  <div class="chat" aria-live="polite">
+    <p><b>viewer</b> <span data-said>{commands[0][0]}</span></p>
+    <p><b>FinalsRS</b> <span data-reply>{commands[0][1]}</span></p>
+  </div>
+  <div class="choices" role="group" aria-label="Try a chat command">
+    {commands.map(([command, reply], i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-reply={reply}>{command}</button>
+    ))}
+  </div>
+</div>

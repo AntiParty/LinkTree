@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import { name, local } from '../data/site';
+---
+<Base {...Astro.props} bodyClass="dev-body">
+  <div class="column">
+    <span class="gutter left" aria-hidden="true"></span>
+    <span class="gutter right" aria-hidden="true"></span>
+    <header class="band top">
+      <div>
+        <a class="home" href={local('/')}>{name}</a>
+        <p>Projects and blog</p>
+      </div>
+      <nav aria-label="Main">
+        <a href={local('/dev/')}>Projects</a>
+        <a href={local('/dev/blog/')}>Blog</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <div class="band end"></div>
+  </div>
+</Base>

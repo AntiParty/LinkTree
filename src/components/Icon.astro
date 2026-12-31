@@ -1,0 +1,6 @@
+---
+const files = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = files[`../icons/${Astro.props.name}.svg`];
+if (!svg) throw new Error(`No icon called ${Astro.props.name} in src/icons`);
+---
+<span class="icon" set:html={svg} />

@@ -1,0 +1,23 @@
+---
+const delays = [
+  { label: 'Live', seconds: 0 },
+  { label: '15s', seconds: 15 },
+  { label: '45s', seconds: 45 },
+  { label: '90s', seconds: 90 },
+];
+const start = 45;
+const longest = 90;
+---
+<div class="demo" data-demo="delay" data-longest={longest}>
+  <p class="says" aria-live="polite" data-says>Viewers are 45 seconds behind</p>
+  <div class="track" aria-hidden="true">
+    <span class="you"></span>
+    <span class="viewers" style={`transform: translateX(-${(start / longest) * 100}%)`}></span>
+  </div>
+  <div class="ends" aria-hidden="true"><span>What viewers see</span><span>Your game</span></div>
+  <div class="choices" role="group" aria-label="Try a stream delay">
+    {delays.map((d) => (
+      <button type="button" aria-pressed={d.seconds === start ? 'true' : 'false'} data-seconds={d.seconds}>{d.label}</button>
+    ))}
+  </div>
+</div>

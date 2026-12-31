@@ -1,0 +1,26 @@
+---
+// The mod's counters, with an example stage. "left" counts go down, "used" counts go up.
+const counters = [
+  { id: 'chests', label: 'Chests', now: 9, total: 9, step: -1 },
+  { id: 'shrines', label: 'Shrines', now: 4, total: 4, step: -1 },
+  { id: 'shady', label: 'ShadyGuys', now: 0, total: 3, step: 1 },
+];
+const actions = [
+  { id: 'chests', label: 'Open chest' },
+  { id: 'shrines', label: 'Charge shrine' },
+  { id: 'shady', label: 'Use ShadyGuy' },
+];
+---
+<div class="demo" data-demo="overlay">
+  <dl class="overlay" aria-live="polite">
+    {counters.map((c) => (
+      <div data-counter={c.id} data-start={c.now} data-total={c.total} data-step={c.step}>
+        <dt>{c.label}</dt><dd><span data-now>{c.now}</span> / {c.total}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="choices" role="group" aria-label="Try the overlay">
+    {actions.map((a) => <button type="button" data-use={a.id}>{a.label}</button>)}
+    <button type="button" data-reset>New stage</button>
+  </div>
+</div>
